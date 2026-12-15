@@ -124,3 +124,11 @@ p{margin:0}
 .foot-grid a:hover{color:var(--acc)}
 @media (max-width:800px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 @media (max-width:480px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
+.reveal{display:grid;gap:12px;margin-top:6px;max-width:40em}
+.check{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.check label{font-weight:500}
+.check input{font:inherit;font-size:16px;width:5.5em;min-height:48px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
+.check input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.check button{cursor:pointer;font:inherit;font-weight:500}
+.addr{margin:0}
+[hidden]{display:none!important}

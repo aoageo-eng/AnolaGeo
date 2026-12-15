@@ -96,9 +96,9 @@
       <p>AnolaGeo combines geoscience expertise with practical experience from drilling, geosteering and reservoir work, offshore and internationally.</p>
     </div>
     <dl class="facts stats">
-      <div><dt>Years of experience</dt><dd>20+</dd></div>
-      <div><dt>Projects completed</dt><dd>50+</dd></div>
-      <div><dt>Energy companies served</dt><dd>15+</dd></div>
+      <div><dt>Years in the industry</dt><dd>16+</dd></div>
+      <div><dt>Projects completed</dt><dd>10+</dd></div>
+      <div><dt>Energy companies served</dt><dd>2</dd></div>
     </dl>
   </div>
 </section>
@@ -107,7 +107,17 @@
   <div class="wrap contact">
     <h2 id="c-title">Ready to collaborate?</h2>
     <p>Get in touch for a no-obligation conversation about your project.</p>
-    <a class="mail" href="mailto:post@anolageo.no">post@anolageo.no</a>
+    <div class="reveal" id="reveal">
+      <p class="note" id="q-hint">The email address is hidden from automated collection. Answer the question to show it.</p>
+      <form class="check" id="check" novalidate>
+        <label for="answer">What is <span id="q-text">…</span>?</label>
+        <input id="answer" name="answer" inputmode="numeric" autocomplete="off" required>
+        <button class="btn primary" type="submit">Show email address</button>
+      </form>
+      <p class="note" id="q-msg" role="status" aria-live="polite"></p>
+      <p class="addr" id="addr" hidden><a class="mail" id="mail-link"></a></p>
+      <noscript><p class="note">Turn on JavaScript to see the email address.</p></noscript>
+    </div>
   </div>
 </section>
 </main>
@@ -128,7 +138,7 @@
     </div>
     <div>
       <h3>Contact</h3>
-      <ul><li><a href="mailto:post@anolageo.no">post@anolageo.no</a></li></ul>
+      <ul><li><a href="#contact">Email us</a></li></ul>
     </div>
   </div>
   <div class="wrap foot-in"><span>© 2026 AnolaGeo</span></div>
@@ -140,6 +150,25 @@
   const wide = matchMedia('(min-width: 1100px)'), narrow = matchMedia('(max-width: 600px)');
   const fit = () => scene.setAttribute('viewBox', wide.matches ? '0 0 1200 600' : narrow.matches ? '540 170 660 430' : '0 170 1200 430');
   wide.addEventListener('change', fit); narrow.addEventListener('change', fit); fit();
+}
+{
+  /* The address is not in the page text: it is stored as shifted character codes and put
+     together only after a correct answer, so simple address harvesters do not find it. */
+  const CODE = [101, 98, 119, 106, 101, 65, 98, 111, 112, 109, 98, 104, 102, 112, 47, 100, 112, 110];
+  const address = () => String.fromCharCode(...CODE.map(c => c - 1));
+  const a = 2 + Math.floor(Math.random() * 8), b = 2 + Math.floor(Math.random() * 8);
+  const form = document.getElementById('check'), msg = document.getElementById('q-msg');
+  document.getElementById('q-text').textContent = `${a} + ${b}`;
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('answer').value.trim();
+    if (Number(v) !== a + b || v === '') { msg.textContent = 'That is not right. Try again.'; return; }
+    const addr = address(), link = document.getElementById('mail-link');
+    link.href = 'mailto:' + addr; link.textContent = addr;
+    document.getElementById('addr').hidden = false;
+    form.hidden = true; document.getElementById('q-hint').hidden = true; msg.textContent = '';
+    link.focus();
+  });
 }
 </script>
 </body>
