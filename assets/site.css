@@ -1,0 +1,126 @@
+/* VOICE: calm, technical and precise – a geoscience consultancy with few hues and fine detail
+   IDEA: the page reads like a well section: the title in the sky, then sea, seabed and layered rock
+   PICTURE: an offshore cross-section where a horizontal well is steered through a sand reservoir
+   COLOUR and TYPE: brand navy #0B2545, light #F6F8FA and teal #0E8F85 from the logo; Space Grotesk
+   LAYOUT: title over the sky of a full-width section, services in three columns, navy band, snow map, contact */
+
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/space-grotesk-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/space-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2")}
+
+:root{color-scheme:light dark;
+  --bg:light-dark(#F6F8FA,#081629);--paper:light-dark(#FFFFFF,#0C1F38);
+  --ink:light-dark(#0B2545,#E6EDF5);--muted:light-dark(#46566B,#A9B8CC);--line:light-dark(#D3DCE6,#1E3556);
+  --acc:light-dark(#0E8F85,#3CCFC4);--acc-ink:light-dark(#FFFFFF,#04211F);
+  --navy:light-dark(#0B2545,#0F2747);--navy-ink:#F3F7FA;--navy-muted:#A9B8CC;--navy-acc:#3CCFC4;
+  --sea:light-dark(#D7E9EC,#0D2A43);--s1:light-dark(#CAD6E3,#11304F);--s2:light-dark(#AEBFD2,#163959);
+  --s3:light-dark(#8CA3BD,#1C4266);--res:light-dark(#E7D7A9,#6B6141);--resdot:light-dark(#8A7A4C,#B3A577);
+  --s5:light-dark(#6D87A6,#224B73);--s6:light-dark(#526D8E,#28537F);
+  --land:light-dark(#E3EAF1,#14294A);--mapsea:light-dark(#D7E9EC,#0B2340);--border:light-dark(#8193A8,#5D7391)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:6px}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(34px,4.2vw,52px)}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(44px,6vw,88px)}
+.lead{color:var(--muted);max-width:40em}
+.note{font-size:15px;color:var(--muted)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);padding:10px 14px;border-radius:8px;z-index:5}
+.skip:focus{left:12px}
+
+/* topp */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-block:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:700;font-size:24px;letter-spacing:-.03em}
+.brand svg{width:34px;height:34px;flex:none}
+.brand span{color:var(--acc)}
+.top ul{display:flex;flex-wrap:wrap;gap:0 22px;margin:0;padding:0;list-style:none}
+.top nav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500}
+.top nav a:hover,.top nav a[aria-current=page]{color:var(--acc)}
+
+/* knapper */
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--acc);font-weight:500;text-decoration:none;transition:background .15s,color .15s}
+.btn.primary{background:var(--acc);color:var(--acc-ink)}
+.btn.primary:hover{background:transparent;color:var(--acc)}
+.btn.ghost{color:var(--ink);border-color:var(--line);background:var(--paper)}
+.btn.ghost:hover{border-color:var(--acc)}
+
+/* forsidebildet */
+.hero{position:relative}
+.hero-text{padding-block:clamp(20px,4vw,40px) 12px}
+.hero-inner{display:grid;gap:18px}
+.hero-inner>*{max-width:46rem}
+.hero-fig{margin:0;position:relative}
+.hero-fig svg{display:block;width:100%;height:auto}
+.hero-fig figcaption{padding-top:10px;font-size:15px;color:var(--muted)}
+@media (min-width:1100px){
+  .hero-text{position:absolute;inset:0 0 auto 0;z-index:1;padding-top:clamp(28px,3vw,48px);pointer-events:none}
+  .hero-text a{pointer-events:auto}
+  .hero-fig figcaption{position:absolute;left:0;right:0;bottom:12px;padding-top:0;color:#F3F7FA;text-shadow:0 1px 2px rgba(0,0,0,.35)}}
+.well{stroke-dasharray:1;animation:drill 2.6s cubic-bezier(.45,0,.2,1) .25s both}
+.bit,.plan{animation:show .4s ease 2.8s both}
+@keyframes drill{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.well,.bit,.plan{animation:none}.btn{transition:none}}
+
+/* tjenester */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:36px 44px;margin-top:36px}
+.svc{display:grid;gap:10px;align-content:start}
+.svc svg{width:56px;height:56px;color:var(--ink)}
+.svc p{color:var(--muted)}
+
+/* om */
+.navy{background:var(--navy);color:var(--navy-ink)}
+.navy a{color:var(--navy-acc)}
+.split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px 64px;align-items:start}
+.split .text{display:grid;gap:16px;max-width:40em}
+.navy .text p{color:var(--navy-ink)}
+.facts{margin:0;display:grid;gap:18px;padding:24px;border:1px solid rgba(169,184,204,.35);border-radius:14px}
+.facts dt{font-size:15px;color:var(--navy-muted)}
+.facts dd{margin:2px 0 0}
+@media (max-width:800px){.split{grid-template-columns:minmax(0,1fr)}}
+
+/* snøkart-utdrag og kart */
+.snow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 56px;align-items:center}
+.snow .text{display:grid;gap:16px}
+.dots svg{display:block;width:100%;height:auto}
+@media (max-width:800px){.snow{grid-template-columns:minmax(0,1fr)}}
+.map{margin:28px 0 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--mapsea)}
+.map svg{display:block;width:100%;height:auto}
+.map figcaption{padding:10px 16px;font-size:15px;color:var(--muted);background:var(--paper);border-top:1px solid var(--line)}
+.resorts{margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px}
+.resorts dt{font-weight:700}
+.resorts dd{margin:4px 0 0;color:var(--muted)}
+
+/* kontakt og bunn */
+.contact{display:grid;gap:14px}
+.mail{font-size:clamp(24px,3.4vw,34px);font-weight:500;letter-spacing:-.02em;overflow-wrap:anywhere}
+.foot{border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+.foot-in{padding-block:28px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+.foot a{color:var(--muted)}
+
+/* AnolaGeo-forsiden (samme oppbygging som Airo-siden) */
+.eyebrow{margin:0;font-size:15px;font-weight:500;color:var(--acc)}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px;margin-top:36px}
+@media (min-width:1100px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}}
+.stats div{display:flex;flex-direction:column-reverse;gap:2px}
+.stats dd{font-size:clamp(30px,3.4vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--navy-ink)}
+.brand.small{font-size:20px}
+.brand.small svg{width:28px;height:28px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:28px 40px;padding-block:40px 8px}
+.foot-grid h3{font-size:15px;margin:0 0 10px;color:var(--ink)}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.foot-grid p{margin:8px 0 0;max-width:30ch}
+.foot-grid a{color:var(--muted);text-decoration:none}
+.foot-grid a:hover{color:var(--acc)}
+@media (max-width:800px){.foot-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media (max-width:480px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
