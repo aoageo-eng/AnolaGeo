@@ -1,8 +1,8 @@
-/* VOICE: calm, technical and precise – a geoscience consultancy with few hues and fine detail
-   IDEA: the page reads like a well section: the title in the sky, then sea, seabed and layered rock
-   PICTURE: an offshore cross-section where a horizontal well is steered through a sand reservoir
-   COLOUR and TYPE: brand navy #0B2545, light #F6F8FA and teal #0E8F85 from the logo; Space Grotesk
-   LAYOUT: title over the sky of a full-width section, services in three columns, navy band, snow map, contact */
+/* VOICE: calm, technical and precise – a geoscience consultancy for oil and gas, with few hues and fine detail
+   IDEA: the page opens on an interpreted seismic section: the title above, the well in the reservoir below
+   PICTURE: a synthetic seismic section with a gas-filled anticline, a fault and a horizontal well in the gas zone
+   COLOUR and TYPE: brand navy #0B2545, light #F6F8FA and teal #0E8F85 from the logo, amber for the horizon pick; Space Grotesk
+   LAYOUT: title and lead above a full-width seismic section, four services, navy band, contact */
 
 @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/space-grotesk-latin-300-normal.woff2) format("woff2")}
 @font-face{font-family:"Space Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/space-grotesk-latin-400-normal.woff2) format("woff2")}
@@ -17,7 +17,8 @@
   --sea:light-dark(#D7E9EC,#0D2A43);--s1:light-dark(#CAD6E3,#11304F);--s2:light-dark(#AEBFD2,#163959);
   --s3:light-dark(#8CA3BD,#1C4266);--res:light-dark(#E7D7A9,#6B6141);--resdot:light-dark(#8A7A4C,#B3A577);
   --s5:light-dark(#6D87A6,#224B73);--s6:light-dark(#526D8E,#28537F);
-  --land:light-dark(#E3EAF1,#14294A);--mapsea:light-dark(#D7E9EC,#0B2340);--border:light-dark(#8193A8,#5D7391)}
+  --land:light-dark(#E3EAF1,#14294A);--mapsea:light-dark(#D7E9EC,#0B2340);--border:light-dark(#8193A8,#5D7391);
+  --pick:light-dark(#B26A00,#F0B442)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
@@ -53,20 +54,27 @@ p{margin:0}
 .btn.ghost{color:var(--ink);border-color:var(--line);background:var(--paper)}
 .btn.ghost:hover{border-color:var(--acc)}
 
-/* forsidebildet */
-.hero{position:relative}
-.hero-text{padding-block:clamp(20px,4vw,40px) 12px}
-.hero-inner{display:grid;gap:18px}
-.hero-inner>*{max-width:46rem}
-.hero-fig{margin:0;position:relative}
-.hero-fig svg{display:block;width:100%;height:auto}
-.hero-fig figcaption{padding-top:10px;font-size:15px;color:var(--muted)}
-@media (min-width:1100px){
-  .hero-text{position:absolute;inset:0 0 auto 0;z-index:1;padding-top:clamp(28px,3vw,48px);pointer-events:none}
-  .hero-text a{pointer-events:auto}
-  .hero-fig figcaption{position:absolute;left:0;right:0;bottom:12px;padding-top:0;color:#F3F7FA;text-shadow:0 1px 2px rgba(0,0,0,.35)}}
-.well{stroke-dasharray:1;animation:drill 2.6s cubic-bezier(.45,0,.2,1) .25s both}
-.bit,.plan{animation:show .4s ease 2.8s both}
+/* forsidebildet: tittelen over et syntetisk seismisk snitt i full bredde */
+.hero-inner{display:grid;gap:18px 64px;padding-block:clamp(24px,5vw,64px) clamp(28px,4vw,52px)}
+.hero h1{font-size:clamp(42px,6.6vw,96px);line-height:.96;letter-spacing:-.04em;max-width:9.5em}
+.hero-title{display:grid;gap:clamp(14px,1.6vw,22px)}
+.hero-side{display:grid;gap:24px;align-content:end}
+.hero-side .lead{font-size:clamp(17px,1.35vw,19px)}
+@media (min-width:900px){.hero-inner{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:end}}
+.hero-fig{margin:0}
+.hero-fig svg{display:block;width:100%;height:auto;max-height:640px;
+  --w-pick:4.2px;--w-fault:3.3px;--w-well:6.7px;--w-halo:13.3px;--w-plan:4.2px;--w-dash:8.3px;--w-gap:10px;--w-bit:4.2px;--w-ring:6.7px;--w-font:23.3px}
+.hero-fig figcaption{padding-top:12px;font-size:15px;color:var(--muted)}
+/* strekene og merkelappene i bildet: breddene settes av skriptet nederst på siden, så de blir like store på alle skjermer */
+.pick polyline{fill:none;stroke:var(--pick);stroke-width:var(--w-pick);stroke-linejoin:round}
+.fault{stroke:var(--ink);stroke-width:var(--w-fault);opacity:.75}
+.well{fill:none;stroke:var(--acc);stroke-width:var(--w-well);stroke-linecap:round;stroke-linejoin:round}
+.well.halo{stroke:var(--paper);stroke-width:var(--w-halo)}
+.plan{fill:none;stroke:var(--acc);stroke-width:var(--w-plan);stroke-dasharray:var(--w-dash) var(--w-gap);stroke-linecap:round}
+.bit{fill:var(--acc);stroke:var(--paper);stroke-width:var(--w-bit)}
+.lbl text{font-size:var(--w-font);font-weight:500;fill:var(--ink);stroke:var(--paper);stroke-width:var(--w-ring);stroke-linejoin:round;paint-order:stroke}
+.well{stroke-dasharray:1;animation:drill 2.6s cubic-bezier(.45,0,.2,1) .3s both}
+.bit,.plan{animation:show .4s ease 2.9s both}
 @keyframes drill{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes show{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.well,.bit,.plan{animation:none}.btn{transition:none}}
@@ -109,6 +117,7 @@ p{margin:0}
 
 /* AnolaGeo-forsiden (samme oppbygging som Airo-siden) */
 .eyebrow{margin:0;font-size:15px;font-weight:500;color:var(--acc)}
+.sec-head{display:grid;gap:12px;max-width:46rem}
 .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 40px;margin-top:36px}
 @media (min-width:1100px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:600px){.grid4{grid-template-columns:minmax(0,1fr)}}
