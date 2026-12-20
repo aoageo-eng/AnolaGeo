@@ -288,16 +288,21 @@ function renderDraft(){
   $("bReroll").textContent=`Nytt spinn (${S.rerolls} igjen)`; $("bReroll").disabled=!S.rerolls||!S.club||wheel.busy;
   $("bSpin").disabled=wheel.busy||(S.form&&S.club!=null);
   $("forms").classList.toggle("hide",!!S.form); $("wbox").classList.toggle("hide",!S.form);
-  if(!S.form){ $("dTitle").textContent="Velg formasjon"; $("bSpin").classList.add("hide"); $("forms").innerHTML=Object.keys(FORMS).map(f=>`<button data-f="${f}">${f}</button>`).join(""); $("dMsg").textContent="Formasjonen bestemmer hvilke elleve posisjoner du skal fylle."; $("players").innerHTML=""; return; }
+  if(!S.form){ $("dTitle").textContent="Velg formasjon"; $("bSpin").classList.add("hide"); $("forms").innerHTML=Object.keys(FORMS).map(f=>`<button data-f="${f}">${f}</button>`).join(""); $("dMsg").textContent="Formasjonen bestemmer hvilke elleve posisjoner du skal fylle."; $("players").innerHTML="";$("players").dataset.key=""; return; }
   if(!wheel.busy) wheel.set(wheelItems());
-  if(done){ $("dTitle").textContent="Laget er klart"; $("dMsg").innerHTML=`Lagrating <strong>${t.tot.toFixed(1)}</strong>. Klar for ${label(S.season)}?`; $("players").innerHTML=""; return; }
+  if(done){ $("dTitle").textContent="Laget er klart"; $("dMsg").innerHTML=`Lagrating <strong>${t.tot.toFixed(1)}</strong>. Klar for ${label(S.season)}?`; $("players").innerHTML="";$("players").dataset.key=""; return; }
   $("dTitle").textContent=`Spinn klubb ${12-left} av 11`;
-  if(!S.club){ $("dMsg").textContent="Spinn hjulet for å få en klubb. Du velger én spiller derfra."; $("players").innerHTML=""; return; }
+  if(!S.club){ $("dMsg").textContent="Spinn hjulet for å få en klubb. Du velger én spiller derfra."; $("players").innerHTML="";$("players").dataset.key=""; return; }
   const taken=new Set(S.slots.filter(Boolean).map(s=>s.n));
   const open=new Set(slotList().filter((s,i)=>!S.slots[i]).map(s=>s.p));
-  $("dMsg").innerHTML=`<strong>${esc(CLUBS[S.club][0])} ${label(S.season)}</strong>. Velg en spiller, og trykk så på en lysende plass på banen.`;
+  $("dMsg").innerHTML=`<strong>${esc(CLUBS[S.club][0])} ${label(S.season)}</strong>. Velg en spiller og trykk på en lysende plass på banen, eller dobbeltklikk på spilleren for å sette ham rett inn.`;
+  const key=S.club+"|"+S.season+"|"+[...open].sort().join()+"|"+taken.size;
+  if($("players").dataset.key===key){ $("players").querySelectorAll(".pl").forEach(b=>b.setAttribute("aria-pressed",String(!!S.pick&&squad(S.club,S.season)[+b.dataset.i].n===S.pick.n))); return; }
+  $("players").dataset.key=key;
   $("players").innerHTML=squad(S.club,S.season).map((p,i)=>`<button class="pl" data-i="${i}" aria-pressed="${S.pick&&S.pick.n===p.n}" ${taken.has(p.n)||!pss(p).some(x=>open.has(x))?"disabled":""}><span class="pos">${esc(p.p)}</span><span>${esc(p.n)}${pss(p).length>1?` <small style='color:var(--acc)'>· også ${esc(pss(p).slice(1).join(", "))}</small>`:""}${taken.has(p.n)?" <small style='color:var(--mute)'>· allerede valgt</small>":pss(p).some(x=>open.has(x))?"":" <small style='color:var(--mute)'>· ingen ledig plass</small>"}</span><span class="r">${p.r}</span></button>`).join("");
 }
+$("players").addEventListener("dblclick",e=>{ const b=e.target.closest(".pl"); if(!b||b.disabled) return; const p=squad(S.club,S.season)[+b.dataset.i]; if(!p) return;
+  const sl=slotList(); let i=sl.findIndex((x,j)=>!S.slots[j]&&x.p===p.p); if(i<0) i=sl.findIndex((x,j)=>!S.slots[j]&&pss(p).includes(x.p)); if(i<0) return; S.pick=p; place(i); });
 $("players").addEventListener("click",e=>{ const b=e.target.closest(".pl"); if(!b||b.disabled) return; S.pick=squad(S.club,S.season)[+b.dataset.i]; renderDraft(); save(); });
 function place(i){ const sl=slotList()[i]; S.slots[i]={...S.pick,eff:S.pick.r}; S.pick=null; S.club=null; renderDraft(); save(); }
 $("forms").addEventListener("click",e=>{ const b=e.target.closest("button[data-f]"); if(!b) return; S.form=b.dataset.f; S.slots=new Array(11).fill(null); renderDraft(); save(); });
