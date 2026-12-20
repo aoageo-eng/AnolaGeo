@@ -45,6 +45,10 @@ main.wrap{padding:24px 16px 48px}
 .pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:14px solid transparent;border-right:14px solid transparent;border-top:26px solid var(--gold);filter:drop-shadow(0 2px 2px #0008);z-index:2}
 .forms{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:14px}
 .forms button{font:800 22px "Barlow Condensed",sans-serif}
+.tn{display:block;margin-top:14px;font-weight:600}
+.tn span{color:var(--mute);font-weight:400}
+#teamName{display:block;width:100%;max-width:360px;margin-top:6px;min-height:44px;font:16px Barlow,sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0c1450;color:var(--ink)}
+#teamName:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .msg{color:var(--mute);margin:10px 0 0}
 .msg strong{color:var(--ink)}
@@ -111,6 +115,8 @@ details.mr div{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 0}
       <li><b>Spinn klubbhjulet elleve ganger.</b> Velg én spiller fra klubben du lander på, og sett ham i en ledig plass. Hjulet har alle klubbene som var med i Champions League den sesongen. En spiller kan stå i sin egen posisjon, eller i en lignende posisjon han har spilt i virkeligheten. Lander du på en klubb uten en spiller som passer, får du et gratis nytt spinn.</li>
       <li><b>Spill sesongen.</b> Gruppespill (til 2023/24) eller ligaspill (fra 2024/25), så sluttspill helt til finalen.</li>
     </ol>
+    <label class="tn" for="teamName">Lagnavn <span>(valgfritt)</span></label>
+    <input id="teamName" maxlength="30" placeholder="Ditt lag" autocomplete="off">
     <div class="row"><button class="go" id="bStart">Start draften</button></div>
     <div id="hist" class="hist"></div>
   </div>
@@ -245,17 +251,19 @@ function showSeasonInfo(){
 }
 function renderHist(){
   let h=[]; try{ h=JSON.parse(localStorage.getItem("champs-hist")||"[]"); }catch(e){}
-  $("hist").innerHTML = h.length? "<h3 style='margin-top:14px'>Dine siste sesonger</h3>"+h.slice(-6).reverse().map(x=>`<div>${esc(x.s)} · ${esc(x.f)} · rating ${esc(x.r)} · <strong>${esc(x.res)}</strong></div>`).join("") : "";
+  $("hist").innerHTML = h.length? "<h3 style='margin-top:14px'>Dine siste sesonger</h3>"+h.slice(-6).reverse().map(x=>`<div>${x.n&&x.n!=="Ditt lag"?esc(x.n)+" · ":""}${esc(x.s)} · ${esc(x.f)} · rating ${esc(x.r)} · <strong>${esc(x.res)}</strong></div>`).join("") : "";
 }
 $("season").addEventListener("change",e=>{ S.season=+e.target.value; showSeasonInfo(); if(S.screen!=="start") go("start"); save(); });
 
+function teamName(){ return (S.teamName||"").trim()||"Ditt lag"; }
+$("teamName").addEventListener("input",e=>{ S.teamName=e.target.value; save(); });
 function go(screen){
   S.screen=screen;
   $("sStart").classList.toggle("hide",screen!=="start");
   $("sDraft").classList.toggle("hide",screen!=="draft");
   $("sSeason").classList.toggle("hide",screen!=="season");
   $("season").value=S.season;
-  if(screen==="start") showSeasonInfo();
+  if(screen==="start"){ showSeasonInfo(); $("teamName").value=S.teamName||""; }
   if(screen==="draft") renderDraft();
   if(screen==="season") renderSeason();
   save();
@@ -333,7 +341,7 @@ function seeded(seed){ return ()=>{ seed=(seed*16807)%2147483647; return seed/21
 function field(y){
   const n=y>=2024?36:32, teams=Object.keys(SEASONS[y]).map(c=>({name:CLUBS[c][0],s:clubStrength(c,y),c}));
   teams.sort((a,b)=>b.s-a.s); while(teams.length>n-1) teams.pop();
-  teams.push({name:"Ditt lag",s:teamCalc().tot,me:true});
+  teams.push({name:teamName(),s:teamCalc().tot,me:true});
   return teams;
 }
 function tie(A,B,two){ // returnerer {w, legs:[...], note}
@@ -440,8 +448,8 @@ function renderSeason(){
   const best=Object.entries(goals).sort((a,b)=>b[1]-a[1])[0];
   const avg={}; if(done){ S.slots.forEach((f,i)=>{ const rs=ev.map(e=>e.mr&&e.mr[i]).filter(x=>x); if(rs.length) avg[i]=rs.reduce((a,b)=>a+b,0)/rs.length; }); }
   const mvp=Object.entries(avg).sort((a,b)=>b[1]-a[1])[0];
-  $("resBox").innerHTML = done ? `<div class="result"><div class="resgrid"><div><h2>${esc(t.out)}</h2><p>${label(S.season)} · ${esc(S.form)} · lagrating ${teamCalc().tot.toFixed(1)}</p><p>Laget ditt scoret <strong>${tot}</strong> mål på ${ev.length} kamper.${best?` Toppscorer: <strong>${esc(S.slots[best[0]].n)}</strong> med ${best[1]} mål.`:""}${mvp?` Beste snitt: <strong>${esc(S.slots[mvp[0]].n)}</strong> med ${mvp[1].toFixed(1)}.`:""}</p></div>${teamPitch(goals,avg)}</div></div>` : "";
-  if(done && !t.logged){ t.logged=true; try{ const h=JSON.parse(localStorage.getItem("champs-hist")||"[]"); h.push({s:label(S.season),f:S.form,r:teamCalc().tot.toFixed(1),res:t.out}); localStorage.setItem("champs-hist",JSON.stringify(h.slice(-30))); }catch(e){} }
+  $("resBox").innerHTML = done ? `<div class="result"><div class="resgrid"><div><h2>${esc(t.out)}</h2><p><strong>${esc(teamName())}</strong> · ${label(S.season)} · ${esc(S.form)} · lagrating ${teamCalc().tot.toFixed(1)}</p><p>Laget ditt scoret <strong>${tot}</strong> mål på ${ev.length} kamper.${best?` Toppscorer: <strong>${esc(S.slots[best[0]].n)}</strong> med ${best[1]} mål.`:""}${mvp?` Beste snitt: <strong>${esc(S.slots[mvp[0]].n)}</strong> med ${mvp[1].toFixed(1)}.`:""}</p></div>${teamPitch(goals,avg)}</div></div>` : "";
+  if(done && !t.logged){ t.logged=true; try{ const h=JSON.parse(localStorage.getItem("champs-hist")||"[]"); h.push({s:label(S.season),n:teamName(),f:S.form,r:teamCalc().tot.toFixed(1),res:t.out}); localStorage.setItem("champs-hist",JSON.stringify(h.slice(-30))); }catch(e){} }
   save();
 }
 function cheer(){ const t=S.t, done=S.shown>=t.ev.length, e=t.ev[S.shown-1];
